@@ -1,0 +1,482 @@
+openapi: 3.0.1
+info:
+  title: Service Center API
+  version: "1.0.0"
+  description: API for managing clients, devices, employees and repair operations in a service center.
+
+servers:
+  - url: http://localhost:8080
+
+tags:
+  - name: Clients
+  - name: Devices
+  - name: Employees
+  - name: Repairs
+
+paths:
+
+  /clients:
+    get:
+      tags: [Clients]
+      summary: Get all clients
+      responses:
+        '200':
+          description: List of all clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Client'
+
+    post:
+      tags: [Clients]
+      summary: Create client
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientCreateRequest'
+            example:
+              fullName: "Гришко Андрій"
+              phone: "+380931542837"
+              email: "andriy2233@gmail.com"
+      responses:
+        '201':
+          description: Client created successfully
+
+  /clients/{id}:
+    get:
+      tags: [Clients]
+      summary: Get client by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Client object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Client'
+        '404':
+          description: Client not found
+
+    put:
+      tags: [Clients]
+      summary: Update client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientCreateRequest'
+            example:
+              fullName: "[updated] Гришко Андрій"
+              phone: "[updated] +380505546652"
+              email: "[updated] andriy2233@gmail.com"
+      responses:
+        '200':
+          description: Client updated
+        '404':
+          description: Client not found
+
+    delete:
+      tags: [Clients]
+      summary: Delete client
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Deleted
+        '404':
+          description: Not found
+
+
+  /devices:
+    get:
+      tags: [Devices]
+      summary: Get all devices
+      responses:
+        '200':
+          description: List of devices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+
+    post:
+      tags: [Devices]
+      summary: Create device
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceCreateRequest'
+            example:
+              type: "Phone"
+              model: "iPhone 17 Air"
+              serialNumber: "JQ9F244WVM"
+              client:
+                id: 1
+      responses:
+        '201':
+          description: Device created
+
+  /devices/{id}:
+    get:
+      tags: [Devices]
+      summary: Get device by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Device object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+        '404':
+          description: Device not found
+
+    put:
+      tags: [Devices]
+      summary: Update device
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceUpdateRequest'
+            example:
+              type: "[updated] Phone"
+              model: "[updated] iPhone 17 Air"
+              serialNumber: "[updated] JQ9F244WVM"
+      responses:
+        '200':
+          description: Device updated
+        '404':
+          description: Device not found
+
+    delete:
+      tags: [Devices]
+      summary: Delete device
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+        '404': { description: Not found }
+
+
+
+  /employees:
+    get:
+      tags: [Employees]
+      summary: Get all employees
+      responses:
+        '200':
+          description: List of employees
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+
+    post:
+      tags: [Employees]
+      summary: Create employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreateRequest'
+            example:
+              fullName: "Петренко Іван"
+              position: "Інженер-ремонтник"
+              phone: "+380987654321"
+      responses:
+        '201':
+          description: Created
+
+  /employees/{id}:
+    get:
+      tags: [Employees]
+      summary: Get employee by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Employee
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          description: Not found
+
+    put:
+      tags: [Employees]
+      summary: Update employee
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreateRequest'
+            example:
+              fullName: "[updated] Моточенко Олександр"
+              position: "[updated] Старший інженер"
+              phone: "[updated] +380501112233"
+      responses:
+        '200': { description: Updated }
+        '404': { description: Not found }
+
+    delete:
+      tags: [Employees]
+      summary: Delete employee
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+        '404': { description: Not found }
+
+
+  /repairs:
+    get:
+      tags: [Repairs]
+      summary: Get all repairs
+      responses:
+        '200':
+          description: List of repairs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Repair'
+
+    post:
+      tags: [Repairs]
+      summary: Create repair
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RepairCreateRequest'
+            example:
+              problemDescription: "Не вмикається ноутбук"
+              status: "В процесі"
+              cost: 1200
+              device: { id: 1 }
+              employee: { id: 1 }
+      responses:
+        '201': { description: Created }
+
+  /repairs/{id}:
+    get:
+      tags: [Repairs]
+      summary: Get repair by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Repair
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Repair'
+        '404':
+          description: Not found
+
+    put:
+      tags: [Repairs]
+      summary: Update repair
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RepairCreateRequest'
+            example:
+              problemDescription: "Заміна материнської плати"
+              status: "Завершено"
+              cost: 3500
+              device: { id: 1 }
+              employee: { id: 1 }
+      responses:
+        '200': { description: Updated }
+        '404': { description: Not found }
+
+    delete:
+      tags: [Repairs]
+      summary: Delete repair
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Deleted }
+        '404': { description: Not found }
+
+  /repairs/personal:
+      get:
+        tags: [ Repairs ]
+        summary: Get repairs by client phone or email
+        description: |
+          Повертає список ремонтів за номером телефону або email клієнта.
+          Якщо параметр містить символ "@", пошук виконується за email,
+          інакше — за номером телефону.
+        parameters:
+          - name: query
+            in: query
+            required: true
+            schema:
+              type: string
+            example: "%2B380931542837"
+        responses:
+          '200':
+            description: List of repairs for the specified client
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Repair'
+          '404':
+            description: Repairs not found for given phone or email
+
+components:
+  schemas:
+
+    Client:
+      type: object
+      properties:
+        id: { type: integer }
+        fullName: { type: string }
+        phone: { type: string }
+        email: { type: string }
+
+    ClientCreateRequest:
+      type: object
+      properties:
+        fullName: { type: string }
+        phone: { type: string }
+        email: { type: string }
+
+    Device:
+      type: object
+      properties:
+        id: { type: integer }
+        type: { type: string }
+        model: { type: string }
+        serialNumber: { type: string }
+        client:
+          $ref: '#/components/schemas/Client'
+
+    DeviceCreateRequest:
+      type: object
+      properties:
+        type: { type: string }
+        model: { type: string }
+        serialNumber: { type: string }
+        client:
+          type: object
+          properties:
+            id: { type: integer }
+
+    DeviceUpdateRequest:
+      type: object
+      properties:
+        type: { type: string }
+        model: { type: string }
+        serialNumber: { type: string }
+
+    Employee:
+      type: object
+      properties:
+        id: { type: integer }
+        fullName: { type: string }
+        position: { type: string }
+        phone: { type: string }
+
+    EmployeeCreateRequest:
+      type: object
+      properties:
+        fullName: { type: string }
+        position: { type: string }
+        phone: { type: string }
+
+    Repair:
+      type: object
+      properties:
+        id: { type: integer }
+        problemDescription: { type: string }
+        status: { type: string }
+        cost: { type: number }
+        device:
+          $ref: '#/components/schemas/Device'
+        employee:
+          $ref: '#/components/schemas/Employee'
+
+    RepairCreateRequest:
+      type: object
+      properties:
+        problemDescription: { type: string }
+        status: { type: string }
+        cost: { type: number }
+        device:
+          type: object
+          properties:
+            id: { type: integer }
+        employee:
+          type: object
+          properties:
+            id: { type: integer }
