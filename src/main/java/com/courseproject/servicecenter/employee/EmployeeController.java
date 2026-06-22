@@ -27,7 +27,7 @@ public class EmployeeController {
         return new ResponseEntity<>("Employee successfully created!", HttpStatus.CREATED);
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Employee> getEmployeeById (@PathVariable Long id) {
         Employee employee = employeeService.getEmployeeById(id);
 
@@ -37,7 +37,7 @@ public class EmployeeController {
         return new ResponseEntity<>(employee, HttpStatus.OK);
     }
 
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<String> updateEmployee (@PathVariable Long id, @RequestBody Employee updatedEmployee) {
         boolean updated = employeeService.updateEmployee(id, updatedEmployee);
         if (updated) {
@@ -46,7 +46,7 @@ public class EmployeeController {
         return new ResponseEntity<>("Employee was not updated", HttpStatus.NOT_FOUND);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteEmployee (@PathVariable Long id) {
         boolean isDeleted = employeeService.deleteEmployee(id);
         if (isDeleted) {

@@ -28,7 +28,7 @@ public class DeviceController {
 
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Device> getDeviceById (@PathVariable Long id) {
         Device device = deviceService.getDeviceById(id);
 
@@ -38,7 +38,7 @@ public class DeviceController {
         return new ResponseEntity<>(device, HttpStatus.OK);
     }
 
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<String> updateDevice (@PathVariable Long id, @RequestBody Device updatedDevice) {
         boolean updated = deviceService.updateDevice(id, updatedDevice);
         if (updated) {
@@ -48,7 +48,7 @@ public class DeviceController {
 
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteDevice (@PathVariable Long id) {
         boolean isDeleted = deviceService.deleteDevice(id);
         if(isDeleted) {

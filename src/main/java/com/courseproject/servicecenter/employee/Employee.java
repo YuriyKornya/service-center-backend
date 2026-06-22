@@ -2,7 +2,6 @@ package com.courseproject.servicecenter.employee;
 
 import com.courseproject.servicecenter.repair.Repair;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;

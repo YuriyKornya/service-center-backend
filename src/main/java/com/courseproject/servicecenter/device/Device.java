@@ -83,4 +83,12 @@ public class Device {
     public void setClient(Client client) {
         this.client = client;
     }
+
+    public List<Repair> getRepairs() {
+        return repairs;
+    }
+
+    public void setRepairs(List<Repair> repairs) {
+        this.repairs = repairs;
+    }
 }

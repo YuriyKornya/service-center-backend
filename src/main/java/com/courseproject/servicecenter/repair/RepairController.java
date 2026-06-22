@@ -1,6 +1,5 @@
 package com.courseproject.servicecenter.repair;
 
-import com.courseproject.servicecenter.repair.RepairRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +27,7 @@ public class RepairController {
         return new ResponseEntity<>("Repair successfully created!", HttpStatus.CREATED);
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Repair> getRepairById(@PathVariable Long id) {
         Repair repair = repairService.getRepairById(id);
 
@@ -39,7 +38,7 @@ public class RepairController {
         return new ResponseEntity<>(repair, HttpStatus.OK);
     }
 
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<String> updateRepair(@PathVariable Long id, @RequestBody Repair updatedRepair) {
         boolean updated = repairService.updateRepair(id, updatedRepair);
 
@@ -49,7 +48,7 @@ public class RepairController {
         return new ResponseEntity<>("Repair was not updated", HttpStatus.NOT_FOUND);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteRepair(@PathVariable Long id) {
         boolean isDeleted = repairService.deleteRepair(id);
         if (isDeleted) {

@@ -27,7 +27,7 @@ public class ClientController {
         return new ResponseEntity<>("Client successfully created!", HttpStatus.CREATED);
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Client> getClientById (@PathVariable Long id) {
         Client client = clientService.getClientById(id);
 
@@ -38,7 +38,7 @@ public class ClientController {
     }
 
 
-    @PutMapping ("{id}")
+    @PutMapping ("/{id}")
     public ResponseEntity<String>  updateClient (@PathVariable Long id, @RequestBody Client updatedClient) {
         boolean updated = clientService.updateClient(id, updatedClient);
         if (updated) {
@@ -47,7 +47,7 @@ public class ClientController {
         return new ResponseEntity<>("Client was not updated", HttpStatus.NOT_FOUND);
     }
 
-    @DeleteMapping ("{id}")
+    @DeleteMapping ("/{id}")
     public ResponseEntity<String> deleteClient (@PathVariable Long id) {
         boolean isDeleted = clientService.deleteClient(id);
         if(isDeleted) {

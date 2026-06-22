@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Application ###
+application.properties
+docker-compose.yml
+*.log
+logs/
+
+Thumbs.db
+
