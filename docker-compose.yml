@@ -1,16 +1,17 @@
 version: "3.9"
 
 services:
-  mysql:
-    image: mysql:8.4
-    container_name: servicecenter-mysql
+  postgres:
+    image: postgres:16-alpine
+    container_name: servicecenter
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: servicecenter
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: masterkey
+      POSTGRES_DB: servicecenter
     ports:
-      - "3308:3306"
+      - "5432:5432"
     volumes:
-      - db_data:/var/lib/mysql
+      - db_data:/var/lib/postgresql/data
     restart: always
 
 volumes:
