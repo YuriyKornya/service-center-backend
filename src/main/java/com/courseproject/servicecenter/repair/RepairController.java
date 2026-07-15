@@ -57,7 +57,7 @@ public class RepairController {
         return new ResponseEntity<>("Repair was not deleted", HttpStatus.NOT_FOUND);
     }
 
-    @GetMapping("/personal")
+    @GetMapping("/tracking")
     public ResponseEntity<List<Repair>> getRepairStatus(@RequestParam String query) {
 
         List<Repair> repairs;

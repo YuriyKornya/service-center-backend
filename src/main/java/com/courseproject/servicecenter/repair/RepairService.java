@@ -16,7 +16,7 @@ public class RepairService implements IRepairService {
 
     @Override
     public List<Repair> getAllRepairs() {
-        return repairRepository.findAll();
+        return repairRepository.findAllWithDetails();
     }
 
     @Override

@@ -14,5 +14,11 @@ public interface RepairRepository extends JpaRepository<Repair, Long> {
         @Query("SELECT r FROM Repair r WHERE r.device.client.email = :email")
         List<Repair> findRepairsByClientEmail(@Param("email") String email);
 
+        @Query("SELECT r from Repair r " +
+                "LEFT JOIN FETCH r.device " +
+                "LEFT JOIN FETCH r.device.client " +
+                "LEFT JOIN FETCH r.employee")
+        List<Repair> findAllWithDetails();
+
 }
 

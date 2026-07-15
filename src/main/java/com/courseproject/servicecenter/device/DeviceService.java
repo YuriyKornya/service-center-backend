@@ -15,7 +15,7 @@ public class DeviceService implements IDeviceService {
 
     @Override
     public List<Device> getAllDevices () {
-        return deviceRepository.findAll();
+        return deviceRepository.findAllWithDetails();
     }
 
     @Override
